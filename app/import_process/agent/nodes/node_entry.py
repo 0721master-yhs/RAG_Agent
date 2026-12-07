@@ -3,7 +3,7 @@ import sys
 
 from app.core.logger import logger
 from app.import_process.agent.state import ImportGraphState
-from app.utils.task_utils import add_done_task
+from app.utils.task_utils import add_done_task, add_running_task
 
 
 def node_entry(state: ImportGraphState) -> ImportGraphState:
@@ -16,7 +16,7 @@ def node_entry(state: ImportGraphState) -> ImportGraphState:
     3. 设置 state 中的路由标记 (is_pdf_read_enabled / is_md_read_enabled)。
     """
     function_name = sys._getframe().f_code.co_name
-    add_done_task(state["task_id"], function_name)
+    add_running_task(state["task_id"], function_name)
 
     logger.info(f">>> 开始执行任务节点[{function_name}],state状态为:{state}")
     # 进行非空判断

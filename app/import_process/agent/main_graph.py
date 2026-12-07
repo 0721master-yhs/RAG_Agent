@@ -58,7 +58,7 @@ if __name__ == "__main__":
     # 全流程测试：验证PDF导入→Milvus入库→KG导入完整链路
     logger.info("===== 开始执行知识图谱导入全流程测试 =====")
     # 1. 构造测试文件路径（复用你项目的doc目录，和pdf2md测试文件一致）
-    test_pdf_name = os.path.join("doc", "万用表RS-12的使用.pdf")
+    test_pdf_name = os.path.join("doc", "hak180产品安全手册.pdf")
     test_pdf_path = os.path.join(PROJECT_ROOT, test_pdf_name)
     # 2. 构造输出目录（存放MD/图片等中间文件）
     test_output_dir = os.path.join(PROJECT_ROOT, "output")

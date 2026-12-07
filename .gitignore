@@ -26,8 +26,7 @@ whisper-small/
 doc/
 
 # ===================== 按需求排除的模块 =====================
-# 用户要求不提交 query_process 相关代码
-app/query_process/
+# query_process 已纳入版本管理（app/query_process/），不再忽略
 
 # ===================== 运行产物 =====================
 output/
@@ -42,3 +41,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# ===================== 个人简历（与项目无关，不提交） =====================
+resume_*.md
+resume_*.png
+resume_*.docx
+build_resume_docx.py

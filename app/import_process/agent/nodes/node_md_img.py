@@ -223,12 +223,14 @@ def node_md_img(state: ImportGraphState) -> ImportGraphState:
     """
 
     function_name = sys._getframe().f_code.co_name
-    add_done_task(state["task_id"], function_name)
+    add_running_task(state["task_id"], function_name)
     logger.info(f">>> 开始执行任务节点[{function_name}],state状态为:{state}")
     # 从state中读取markdown的文件路径和上下文
     md_content, md_path_obj, images_path_obj = get_md_content(state)
     # md文件不存在图片则直接返回
     if not images_path_obj.exists():
+        # 提前返回也要标记完成，否则"Markdown图片处理"会一直挂在running列表
+        add_done_task(state["task_id"], function_name)
         return state
 #     存在图片 对图片进行识别 获取上下文
     targets = scan_images(md_content, images_path_obj)

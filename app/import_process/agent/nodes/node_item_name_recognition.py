@@ -231,7 +231,7 @@ def node_item_name_recognition(state: ImportGraphState) -> ImportGraphState:
     3. 存入 state["item_name"] 用于后续数据幂等性清理。
     """
     function_name = sys._getframe().f_code.co_name
-    add_done_task(state["task_id"], function_name)
+    add_running_task(state["task_id"], function_name)
     # 1. 校验和取值 （file_title,chunks）
     chunks,file_title = get_chunk_and_file_title(state)
     #  2. 构建上下文环境  chunks -> top 5 -> 拼接成context文本

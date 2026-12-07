@@ -99,9 +99,9 @@ def run_import_graph(task_id: str, local_file_path: str, local_dir: str) -> None
     :param local_file_path: 落盘后的原始文件路径
     :param local_dir: 本次任务的输出目录
     """
-    # 记录任务初始阶段
+    # 记录任务初始阶段（上传动作由 /upload 接口负责 add_running/add_done，
+    # 这里只需把 upload_file 标记为已完成，避免重复 add_running 导致其一直挂在running列表）
     add_done_task(task_id, "upload_file")
-    add_running_task(task_id, "upload_file")
     try:
         # 更新任务全局状态为 processing
         update_task_status(task_id, TASK_STATUS_PROCESSING)

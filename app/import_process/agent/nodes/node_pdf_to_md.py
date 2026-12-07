@@ -12,7 +12,8 @@ from app.core.logger import logger
 from app.import_process.agent import state
 from app.import_process.agent.state import ImportGraphState, create_default_state
 from app.utils.path_util import PROJECT_ROOT
-from app.utils.task_utils import add_done_task
+from app.utils.task_utils import add_done_task, add_running_task
+
 
 # 参数校验
 def validate_paths(state):
@@ -191,7 +192,7 @@ def node_pdf_to_md(state: ImportGraphState) -> ImportGraphState:
     """
     function_name = sys._getframe().f_code.co_name
     logger.info(f">>> 开始执行任务节点[{function_name}],state状态为:{state}")
-    add_done_task(state["task_id"], function_name)
+    add_running_task(state["task_id"], function_name)
     try:
         #进行参数校验
         pdf_path_obj, output_dir_obj = validate_paths(state)
@@ -206,7 +207,10 @@ def node_pdf_to_md(state: ImportGraphState) -> ImportGraphState:
         logger.info(f"md文件生成成功: 解析结果保存在:{md_path}")
 
     except Exception as e:
-        logger.error(f"节点[{function_name}]: 执行异常:{e}")
+        # 必须向上抛出异常：吞掉异常会导致 md_path 为空，
+        # 下游 node_md_img 报误导性的"Markdown文件路径不能为空"，真实错误被掩盖
+        logger.error(f"节点[{function_name}]: 执行异常:{e}", exc_info=True)
+        raise
     finally:
         logger.info(f">>> 结束执行任务节点[{function_name}],state状态为:{state}")
         add_done_task(state["task_id"], function_name)

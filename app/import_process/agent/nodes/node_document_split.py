@@ -185,7 +185,7 @@ def node_document_split(state: ImportGraphState) -> ImportGraphState:
 6.  **备份与更新 (Step 6)**: 将切分结果更新到 `state` 并备份到本地 JSON 文件。
     """
     function_name = sys._getframe().f_code.co_name
-    add_done_task(state["task_id"], function_name)
+    add_running_task(state["task_id"], function_name)
     try:
         logger.info(f">>> 开始执行任务节点[{function_name}],state状态为:{state}")
         # 1.从 `state` 中提取 Markdown 内容、文件标题等输入数据。
