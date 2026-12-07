@@ -1,7 +1,7 @@
 [project]
 name = "dataset-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "掌柜智库：基于 LangGraph + BGE-M3 + Milvus 的 RAG 智能知识库（文档导入 + 多路召回问答）"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.141.1",
