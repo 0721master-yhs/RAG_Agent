@@ -1,9 +1,7 @@
 import json
-import time
 import sys
 
 from langchain_core.messages import HumanMessage
-from pymilvus import AnnSearchRequest
 
 from app.clients.milvus_utils import get_milvus_client, create_hybrid_search_requests, hybrid_search
 from app.conf.milvus_config import milvus_config
@@ -37,7 +35,7 @@ def llm_item_name_and_rewrite_query(state:QueryGraphState, history_chats:list):
         dict_content = json.loads(content)
         if not isinstance(dict_content, dict):
             raise ValueError("LLM返回的不是JSON对象")
-    except (json.JSONDecodeError, ValueError, TypeError) as e:
+    except (json.JSONDecodeError, ValueError, TypeError):
         logger.warning(f"LLM返回内容无法解析为JSON，使用兜底结果。原文前200字：{content[:200]}")
         dict_content = {"item_names": [], "rewritten_query": state["original_query"]}
     if "item_names" not in dict_content:
@@ -244,7 +242,7 @@ def node_item_name_confirm(state):
         logger.info("未提取到item_name，直接提示用户重新提问")
 
         # 保存当前聊天记录
-    message_id = save_chat_message(session_id=session_id,
+    _message_id = save_chat_message(session_id=session_id,
                                    role="user",
                                    text=state['original_query'],
                                    rewritten_query=state.get("rewritten_query", ""),
@@ -283,5 +281,5 @@ if __name__ == "__main__":
         else:
             print(f"\n[WARN] 未确认到商品名 (可能是向量库无匹配或LLM未提取)")
 
-    except Exception as e:
+    except Exception:
         logger.exception("==========")

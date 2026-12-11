@@ -1,11 +1,9 @@
-from pathlib import Path
 import uuid
 import uvicorn
 from fastapi import FastAPI, BackgroundTasks, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.cors import CORSMiddleware
-from transformers.utils.hub import SESSION_ID
 
 from app.core.logger import logger
 from app.query_process.agent.state import create_query_default_state

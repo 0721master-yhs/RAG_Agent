@@ -1,4 +1,3 @@
-import os
 import shutil
 import uuid
 from typing import List, Dict, Any
@@ -9,7 +8,6 @@ from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 # 项目内部工具/配置/客户端
-from app.clients.minio_utils import get_minio_client
 from app.utils.path_util import PROJECT_ROOT
 from app.utils.task_utils import (
     add_running_task,
@@ -85,7 +83,7 @@ def run_import_graph(task_id: str, local_file_path: str, local_dir: str):
                 # add_done_task(task_id, node_name)
         update_task_status(task_id,"completed")
         logger.info(f"{task_id}:图状态执行完毕！！")
-    except Exception as e:
+    except Exception:
         logger.exception("====图执行失败！发生异常====")
         update_task_status(task_id, "failed")
 

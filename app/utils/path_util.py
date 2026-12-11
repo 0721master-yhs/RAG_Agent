@@ -2,7 +2,6 @@
 from pathlib import Path
 from dotenv import load_dotenv
 import os
-from pathlib import Path
 
 def get_path_dir(ps:int = 0)->Path:
     """

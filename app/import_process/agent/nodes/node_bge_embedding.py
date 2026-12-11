@@ -1,10 +1,8 @@
 import sys
-import os
-from typing import Any, List, Dict
 
 from app.import_process.agent.state import ImportGraphState
-from app.lm.embedding_utils import get_bge_m3_ef, generate_embeddings
-from app.utils.task_utils import add_running_task,add_done_task
+from app.lm.embedding_utils import generate_embeddings
+from app.utils.task_utils import add_done_task
 from app.core.logger import logger
 
 def node_bge_embedding(state: ImportGraphState) -> ImportGraphState:
@@ -73,7 +71,7 @@ def node_bge_embedding(state: ImportGraphState) -> ImportGraphState:
                 final_chunks.append(chunk_item)
         state['chunks'] = final_chunks
         logger.info(f"--- BGE-M3 向量化处理完成，共处理 {len(final_chunks)} 条文本切片 ---")
-        add_done_task(state.get("task_id", ""), current_node)
+        add_done_task(state.get("task_id", ""), function_name)
     except Exception as e:
         # 捕获节点所有异常，记录错误堆栈，不中断整体流程
         logger.error(f"BGE-M3向量化节点执行失败：{str(e)}", exc_info=True)

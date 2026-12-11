@@ -9,7 +9,6 @@ import requests
 
 from app.conf.mineru_config import mineru_config
 from app.core.logger import logger
-from app.import_process.agent import state
 from app.import_process.agent.state import ImportGraphState, create_default_state
 from app.utils.path_util import PROJECT_ROOT
 from app.utils.task_utils import add_done_task, add_running_task
@@ -76,7 +75,7 @@ def upload_and_poll(pdf_path_obj)->str:
         if res_upload.status_code != 200:
             logger.error(f"[upload_and_poll]请求minerU解析接口失败，请检查输入文件路径是否正确！")
             raise RuntimeError(f"[upload_and_poll]请求minerU解析接口失败，请检查输入文件路径是否正确！")
-    except Exception as e:
+    except Exception:
         raise RuntimeError(f"[upload_and_poll]请求minerU解析接口失败，请检查输入文件路径是否正确！")
     finally:
         http_session.close()
@@ -173,7 +172,7 @@ def download_and_extract(zip_url, local_dir_obj, stem)->str:
             # 在磁盘中进行重命名
             md_target_file.rename(new_md_path)
             md_target_file = new_md_path
-        except Exception as e:
+        except Exception:
             logger.error(f"[download_and_extract]文件重命名失败，重命名失败，继续使用原文件名！")
             raise RuntimeError(f"[download_and_extract]文件重命名失败，重命名失败，继续使用原文件名！")
 

@@ -6,7 +6,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?logo=fastapi&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.2-1C3C3C)
 ![Milvus](https://img.shields.io/badge/Milvus-2.x-00A1EA)
-![License](https://img.shields.io/badge/License-未指定-lightgrey)
+![CI](https://github.com/0721master-yhs/RAG_Agent/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
@@ -23,6 +24,7 @@
 - [接口文档](#接口文档)
 - [配置说明](#配置说明)
 - [数据存储](#数据存储)
+- [开发与质量检查](#开发与质量检查)
 - [常见问题](#常见问题)
 - [Roadmap](#roadmap)
 
@@ -442,6 +444,26 @@ GET  /status/t1 (每 2s)  → {"status":"processing","done_list":["upload_file"]
 
 ---
 
+## 开发与质量检查
+
+仓库自带 GitHub Actions（`.github/workflows/ci.yml`），push / PR 时执行：
+
+| Job | 内容 |
+| --- | --- |
+| Ruff 静态检查 | `uvx ruff check .`，配置见 `pyproject.toml` 的 `[tool.ruff]`（只启用 `E4/E7/E9/F`，忽略星号导入相关规则） |
+| Python 语法检查 | `python -m compileall -q app` |
+
+本地等价命令：
+
+```bash
+uvx ruff check .            # 静态检查
+python -m compileall -q app # 语法编译
+```
+
+> CI 不做 `import` 检查：项目依赖 `torch` / `flagembedding` / `magic-pdf`，安装体积达数 GB；且 `app/clients` 在导入期会连接 MinIO/Milvus，不适合在无服务的 CI 环境执行。需要端到端验证时请在本地起依赖后运行。
+
+---
+
 ## 常见问题
 
 **Q：Milvus 连接失败？**
@@ -480,4 +502,4 @@ GET  /status/t1 (每 2s)  → {"status":"processing","done_list":["upload_file"]
 
 - 本项目为课程实战项目的工程实现与二次整理，代码中的节点、配置项与接口均以仓库为准。
 - 仓库未附带数据集与模型权重：`doc/`、`whisper-small/`、`.venv/`、`output/`、`logs/` 等均被 `.gitignore` 排除。
-- 许可证：未指定。如需开源请补充 `LICENSE`（MIT / Apache-2.0 等）。
+- 许可证：MIT，见 [LICENSE](LICENSE)。

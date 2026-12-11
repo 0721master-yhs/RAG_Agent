@@ -1,6 +1,5 @@
 import asyncio
 import json
-import time
 import sys
 from app.core.logger import logger
 from agents.mcp import MCPServerStreamableHttp
@@ -23,7 +22,7 @@ async def search_mcp(query):
     try:
         #     连接mcp客户端
         await mcp_client.connect()
-        tools = await mcp_client.list_tools()
+        await mcp_client.list_tools()
         result = await mcp_client.call_tool(tool_name="bailian_web_search", arguments={
             "query": query,
             "count": 5,        })

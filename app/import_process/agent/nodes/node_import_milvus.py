@@ -1,6 +1,5 @@
 import os
 import sys
-from typing import List, Dict, Any
 # 导入Milvus相关依赖
 from pymilvus import DataType
 # 导入自定义模块
@@ -9,7 +8,6 @@ from app.clients.milvus_utils import get_milvus_client
 from app.utils.task_utils import add_running_task, add_done_task
 from app.core.logger import logger
 from app.conf.milvus_config import milvus_config
-from app.utils.escape_milvus_string_utils import escape_milvus_string
 
 # 从配置文件读取切片集合名称，与配置解耦，便于环境切换
 CHUNKS_COLLECTION_NAME = milvus_config.chunks_collection

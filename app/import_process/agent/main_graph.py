@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, END, START
 
 from app.core.logger import logger
 # 导入自定义状态类：统一管理工作流全程的所有数据（各节点共享/修改）
-from app.import_process.agent.state import ImportGraphState, create_default_state
+from app.import_process.agent.state import ImportGraphState
 # 导入所有自定义业务节点：每个节点对应知识库导入的一个具体步骤
 from app.import_process.agent.nodes.node_entry import node_entry  # 入口节点：初始化参数、校验输入
 from app.import_process.agent.nodes.node_pdf_to_md import node_pdf_to_md  # PDF转MD：解析PDF文件为markdown格式

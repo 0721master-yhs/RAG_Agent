@@ -1,6 +1,4 @@
 # 环境配置与依赖导入
-import os
-from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.exceptions import LangChainException
 from typing import Optional

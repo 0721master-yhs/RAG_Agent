@@ -1,4 +1,3 @@
-import time
 import sys
 
 from app.lm.reranker_utils import get_reranker_model

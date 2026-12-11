@@ -1,7 +1,6 @@
 # 导入基础库：系统、路径、类型注解（类型注解提升代码可读性和可维护性）
 import os
 import sys
-from typing import List, Dict, Any, Tuple
 
 
 # 导入LangChain消息类（标准化大模型对话消息格式）
@@ -17,9 +16,8 @@ from app.clients.milvus_utils import get_milvus_client
 # 3. 大模型工具：获取大模型客户端，统一模型调用入口
 from app.lm.lm_utils import get_llm_client
 # 4. 向量工具：BGE-M3模型实例、向量生成方法（稠密+稀疏向量）
-from app.lm.embedding_utils import get_bge_m3_ef, generate_embeddings
+from app.lm.embedding_utils import generate_embeddings
 # 5. 稀疏向量工具：归一化处理，保证向量长度为1，提升检索准确性
-from app.utils.normalize_sparse_vector import normalize_sparse_vector
 # 6. 任务工具：更新任务运行状态，用于任务监控和管理
 from app.utils.task_utils import add_running_task, add_done_task
 # 7. 日志工具：项目统一日志入口，分级输出（info/warning/error）

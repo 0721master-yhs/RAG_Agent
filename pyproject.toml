@@ -30,3 +30,16 @@ dependencies = [
     "transformers>=4.57.6",
     "openai-agents>=0.4.2",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [".venv", "doc", "output", "logs"]
+
+[tool.ruff.lint]
+# 只做「能查出真问题」的检查：语法错误、未定义名称、未使用导入/变量等
+select = ["E4", "E7", "E9", "F"]
+# F403/F405：项目使用 `from x import *` 的写法，属于既有风格
+# F541：仅有占位符缺失的 f-string，属风格问题
+ignore = ["F403", "F405", "F541"]
+

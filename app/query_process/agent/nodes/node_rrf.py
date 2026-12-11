@@ -1,4 +1,3 @@
-import time
 import sys
 
 from app.core.logger import logger

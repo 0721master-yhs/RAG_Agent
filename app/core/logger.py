@@ -100,7 +100,7 @@ def fix_log_position(record):
         break
 
 # 应用终极修复，导出全局可用的logger
-logger = base_logger.patch(fix_log_position)
+logger = base_logger.patch(fix_log_position)  # noqa: F811
 
 # -------------------------- 测试代码（验证修复效果） --------------------------
 if __name__ == '__main__':
