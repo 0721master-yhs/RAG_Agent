@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>掌柜智库 · 项目文档</title>
+<style>
+  :root{--ink:#101828;--muted:#667085;--line:#e6e9f0;--brand:#2563eb;--bg:#f6f8fc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,Arial,sans-serif;
+       color:var(--ink);background:radial-gradient(900px 420px at 15% -10%,rgba(37,99,235,.16),transparent 60%),var(--bg);
+       padding:56px 20px 72px}
+  .wrap{max-width:980px;margin:0 auto}
+  .hero{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .logo{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:700;font-size:20px}
+  h1{margin:0;font-size:26px;letter-spacing:.3px}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:34px}
+  a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
+         text-decoration:none;color:inherit;box-shadow:0 12px 28px rgba(16,24,40,.06);transition:.16s}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(16,24,40,.12);border-color:#c7d7fe}
+  .card h2{margin:0 0 6px;font-size:15px}
+  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+  .tag{display:inline-block;font-size:11px;color:#3538cd;background:#eef4ff;border-radius:999px;padding:3px 9px;margin-bottom:10px}
+  .tag.live{color:#067647;background:#ecfdf3}
+  footer{margin-top:40px;color:#98a2b3;font-size:12px;text-align:center}
+  footer a{color:#667085}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">掌</div>
+    <div>
+      <h1>掌柜智库 · 项目文档</h1>
+      <p class="sub">LangGraph + BGE-M3 + Milvus 的 RAG 智能知识库：文档导入 · 多路召回 · 流式问答</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="./demo/chat.html">
+      <span class="tag live">在线体验</span>
+      <h2>智能问答 Demo →</h2>
+      <p>真实前端页面 + 本地模拟 SSE：可看到节点进度、流式输出与来源引用（不调用大模型）。</p>
+    </a>
+
+    <a class="card" href="./architecture.html">
+      <span class="tag">架构</span>
+      <h2>系统架构与工作流 →</h2>
+      <p>导入 7 阶段 / 查询 7 阶段的节点契约、状态字段、Milvus Schema 与关键算法。</p>
+    </a>
+
+    <a class="card" href="./api.html">
+      <span class="tag">接口</span>
+      <h2>HTTP API 参考 →</h2>
+      <p>导入服务与查询服务的全部接口、请求/响应示例、SSE 事件格式与错误处理。</p>
+    </a>
+
+    <a class="card" href="./deployment.html">
+      <span class="tag">部署</span>
+      <h2>部署与运维 →</h2>
+      <p>依赖准备、模型下载、环境变量、启动方式、生产建议与常见故障排查。</p>
+    </a>
+
+    <a class="card" href="https://github.com/0721master-yhs/RAG_Agent">
+      <span class="tag">源码</span>
+      <h2>GitHub 仓库 →</h2>
+      <p>完整源码、README、Issue 与提交历史。</p>
+    </a>
+
+    <a class="card" href="https://github.com/0721master-yhs/RAG_Agent#readme">
+      <span class="tag">概览</span>
+      <h2>README 快速上手 →</h2>
+      <p>三分钟了解项目定位、技术选型、界面预览与快速开始。</p>
+    </a>
+  </div>
+
+  <footer>MIT License · 文档基于 <a href="https://pages.github.com/">GitHub Pages</a> 发布</footer>
+</div>
+</body>
+</html>

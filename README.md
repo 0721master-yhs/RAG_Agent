@@ -9,6 +9,8 @@
 ![CI](https://github.com/0721master-yhs/RAG_Agent/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
+**🌐 在线体验**：[Demo](https://0721master-yhs.github.io/RAG_Agent/demo/chat.html) ｜ **📚 文档**：[架构设计](docs/architecture.md) · [API 参考](docs/api.md) · [部署运维](docs/deployment.md) ｜ **📖 文档站**：<https://0721master-yhs.github.io/RAG_Agent/>
+
 ---
 
 ## 目录
@@ -26,6 +28,7 @@
 - [数据存储](#数据存储)
 - [开发与质量检查](#开发与质量检查)
 - [常见问题](#常见问题)
+- [相关文档](#相关文档)
 - [Roadmap](#roadmap)
 
 ---
@@ -495,6 +498,18 @@ python -m compileall -q app # 语法编译
 - [ ] OpenTelemetry 分布式追踪 + 指标看板
 - [ ] A/B 测试框架，对比不同检索策略
 - [ ] Docker Compose 一键启动（Milvus / MongoDB / MinIO / 双服务）
+
+---
+
+## 相关文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [系统架构与工作流](docs/architecture.md) | 分层结构、两条工作流的节点契约、状态字段、Milvus Schema、关键算法、SSE 时序 |
+| [HTTP API 参考](docs/api.md) | 导入/查询服务全部接口、SSE 事件格式、调用示例与错误处理 |
+| [部署与运维](docs/deployment.md) | 依赖准备、环境变量、Nginx/进程管理、多 worker 注意事项、故障排查 |
+| [在线 Demo](https://0721master-yhs.github.io/RAG_Agent/demo/chat.html) | 真实前端 + 模拟 SSE 的可交互演示 |
+| [文档站首页](https://0721master-yhs.github.io/RAG_Agent/) | 上述文档的统一入口 |
 
 ---
 
