@@ -151,6 +151,9 @@
       color:#fff;
       border-color:transparent;
     }
+    /* 机器人气泡内的模板换行不应被 pre-wrap 放大成空白行 */
+    .msg.bot .bubble{white-space:normal}
+    .answer, .answer-text{white-space:pre-wrap}
     .meta{
       font-size:11px;
       color:var(--muted);
@@ -282,7 +285,7 @@
     <div class="chat" id="chat">
       <div class="dayline">今天</div>
       <div class="msg bot">
-        <div class="avatar bot">掌柜智库</div>
+        <div class="avatar bot">掌</div>
         <div>
           <div class="bubble">你好，我是掌柜智库知识库客服。你可以直接提问，我会在“阶段进度”里展示处理过程。</div>
           <div class="meta">提示：可以问“如何使用万用表测量电压？”</div>
@@ -549,7 +552,7 @@
       const id = 'bot-his-' + Math.random().toString(36).slice(2);
       const html = `
         <div class="msg bot" id="${id}">
-          <div class="avatar bot">掌柜智库</div>
+          <div class="avatar bot">掌</div>
           <div>
             <div class="bubble"><div class="answer"></div></div>
             <div class="meta">${formatTime(ts)}</div>
@@ -569,7 +572,7 @@
       const id = 'bot-' + Math.random().toString(36).slice(2);
       const html = `
         <div class="msg bot" id="${id}">
-          <div class="avatar bot">掌柜智库</div>
+          <div class="avatar bot">掌</div>
           <div style="min-width: 180px;">
             <div class="bubble">
               <span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
